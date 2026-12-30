@@ -7,7 +7,7 @@
 
 Draws your last year on GitHub as a ring, one bar per day. The more you did on a day, the taller the bar.
 
-Almost all of my code is private, so the green squares were about the only thing to see on my profile, and those look the same for everybody. The first version was a knot. I didn't like it, so now it's a ring.
+Almost all of my code is private, so my profile was basically some green squares and a "trust me". It's still a "trust me", but now it looks better. The first version was a knot. We don't talk about the knot.
 
 **[Try it with your name](https://henriwtf.github.io/yearform/)**. You can pick the colours there, and the page writes the two files below for you.
 
@@ -87,7 +87,7 @@ Here you switch things off with `--no-labels`, `--no-stats` and `--no-animation`
 
 ## What it counts
 
-It counts what GitHub counts. If you show private contributions on your profile, they're in there too, but only how many, never where. Languages show up once you have 50 public commits in the year. Below that they say more about luck than about you.
+It counts what GitHub counts. If you show private contributions on your profile, they're in there too, but only how many, never where. Languages show up once you have 50 public commits in the year. Below that you'd only find out in which language I last fixed a typo.
 
 On your computer it only reads the public calendar. Set `GITHUB_TOKEN` if you also want pull requests, stars and languages. The action has a token anyway.
 
@@ -95,6 +95,6 @@ On your computer it only reads the public calendar. Set `GITHUB_TOKEN` if you al
 
 The days are cut along a line, with a small gap between them, so they never run into each other, not even in a tight curve. The computer then checks for every pair which one stands in front, and for every bar whether another one keeps the sun off it.
 
-The hard part was the text, because every year has its gaps somewhere else. Each month looks for a free spot that is closer to its own days than to any other month. The tests try that with quiet years, full years and one with a single day in it.
+The bars were the easy part. The hard part was writing "Oct" next to October, because every year has its gaps somewhere else. Each month looks for a free spot that is closer to its own days than to any other month. The tests try that with quiet years, full years and one with a single day in it.
 
-There are no dependencies. A new shape is about one line in [`src/shapes.js`](src/shapes.js), so if you have a good one, send it to me.
+There are no dependencies. A new shape is about one line in [`src/shapes.js`](src/shapes.js), so if you have a good one, send it to me. Just no knots.
