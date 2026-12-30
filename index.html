@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yearform</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23fb7434' stroke-width='7' stroke-dasharray='2.6 .86'/></svg>">
-<meta name="description" content="Your year on GitHub as a sculpture. Pick a shape and your colours.">
+<meta name="description" content="Your last year on GitHub as a ring, one bar per day. Pick a shape and your colours.">
 <style>
   :root { color-scheme: light dark; --text: light-dark(#1f2328, #f0f6fc); --muted: light-dark(#59636e, #9198a1); --line: light-dark(#d1d9e0, #3d444d); --page: light-dark(#fff, #0d1117); }
   * { box-sizing: border-box; }
@@ -55,7 +55,7 @@
 
 <header>
   <h1>yearform</h1>
-  <p>Your year on GitHub as a sculpture. Every piece is one day.</p>
+  <p>Your last year on GitHub, one bar per day.</p>
   <form id="who">
     <input type="text" name="user" aria-label="GitHub user name" placeholder="GitHub user name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39">
     <button>Show</button>
@@ -86,16 +86,16 @@
   <section>
     <ol>
       <li>
-        <div class="head"><p>In the repository that is called like you, add <code>.github/workflows/yearform.yml</code> and start it once under Actions.</p><button data-copy="workflow">Copy</button></div>
+        <div class="head"><p>Add this as <code>.github/workflows/yearform.yml</code> to the repository that is called exactly like you. Then start it once under Actions.</p><button data-copy="workflow">Copy</button></div>
         <pre tabindex="0"><code id="workflow"></code></pre>
       </li>
       <li>
-        <div class="head"><p>Put this where the picture should go in your <code>README.md</code>.</p><button data-copy="readme">Copy</button></div>
+        <div class="head"><p>Put this into your <code>README.md</code> where you want the picture.</p><button data-copy="readme">Copy</button></div>
         <pre tabindex="0"><code id="readme"></code></pre>
-        <p class="small">Or <a href="#" id="save">save this picture</a> as an SVG. It then stays the way it is.</p>
+        <p class="small">Or <a href="#" id="save">save this picture</a> as an SVG. It won’t update then.</p>
       </li>
     </ol>
-    <p class="small">On this page the days come from <a href="https://github.com/grubersjoe/github-contributions-api">github-contributions-api</a>, so your user name goes there when you press Show. The action asks GitHub directly and also gets pull requests, reviews, stars and languages. <a href="https://github.com/henriwtf/yearform">Source on GitHub</a></p>
+    <p class="small">When you press Show, your user name goes to <a href="https://github.com/grubersjoe/github-contributions-api">github-contributions-api</a>, which reads the public calendar for this page. The action asks GitHub directly and also gets pull requests, stars and languages. <a href="https://github.com/henriwtf/yearform">Source on GitHub</a></p>
   </section>
 </main>
 

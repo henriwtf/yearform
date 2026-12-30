@@ -1,37 +1,19 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="examples/ring-dark.svg">
-  <img src="examples/ring-light.svg" alt="My year on GitHub as a ring of 368 bars" width="100%">
+  <img src="examples/ring-light.svg" alt="My last year on GitHub as a ring, one bar per day" width="100%">
 </picture>
 
 # yearform
 
-Your year on GitHub as a sculpture. Every piece is one day. The more you did, the taller and stronger in colour it gets.
+Draws your last year on GitHub as a ring, one bar per day. The more you did on a day, the taller the bar.
 
-**[Try it with your name and pick your colours](https://henriwtf.github.io/yearform/)**
+Almost all of my code is private, so the green squares were about the only thing to see on my profile, and those look the same for everybody. The first version was a knot. I didn't like it, so now it's a ring.
 
-## Shapes
-
-The one above is `ring`. There are four more:
-
-<table>
-<tr><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/infinity-dark.svg"><img src="examples/infinity-light.svg" alt="infinity" width="100%"></picture><br><code>infinity</code> half a year in each loop</td><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/spiral-dark.svg"><img src="examples/spiral-light.svg" alt="spiral" width="100%"></picture><br><code>spiral</code> two turns, today is at the outer end</td></tr>
-<tr><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/river-dark.svg"><img src="examples/river-light.svg" alt="river" width="100%"></picture><br><code>river</code> from left to right</td><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/skyline-dark.svg"><img src="examples/skyline-light.svg" alt="skyline" width="100%"></picture><br><code>skyline</code> weeks and weekdays, like the calendar on GitHub</td></tr>
-</table>
-
-## Colours
-
-The one above is `ember`. You can use one of these, or up to eight colours of your own, from quiet to busy:
-
-<table>
-<tr><td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/color-github-dark.svg"><img src="examples/color-github-light.svg" alt="github" width="100%"></picture><br><code>github</code></td><td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/color-ocean-dark.svg"><img src="examples/color-ocean-light.svg" alt="ocean" width="100%"></picture><br><code>ocean</code></td><td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/color-sakura-dark.svg"><img src="examples/color-sakura-light.svg" alt="sakura" width="100%"></picture><br><code>sakura</code></td></tr>
-<tr><td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/color-gold-dark.svg"><img src="examples/color-gold-light.svg" alt="gold" width="100%"></picture><br><code>gold</code></td><td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/color-mono-dark.svg"><img src="examples/color-mono-light.svg" alt="mono" width="100%"></picture><br><code>mono</code></td><td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/color-own-dark.svg"><img src="examples/color-own-light.svg" alt="#f3e3c3,#e08a5b,#6b2fa0" width="100%"></picture><br><code>#f3e3c3,#e08a5b,#6b2fa0</code></td></tr>
-</table>
-
-`text` and `background` can be set too. Without them the text fits GitHub's dark and light mode and the background is transparent.
+**[Try it with your name](https://henriwtf.github.io/yearform/)**. You can pick the colours there, and the page writes the two files below for you.
 
 ## Put it on your profile
 
-Add this file to the repository that has the same name as you, as `.github/workflows/yearform.yml`:
+You need the repository that is called exactly like you. Add this file to it as `.github/workflows/yearform.yml`:
 
 ```yaml
 name: yearform
@@ -54,7 +36,9 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" yearform
 ```
 
-Start it once by hand under Actions. After that it runs every night. Then put this in your README and replace `YOU` with your name:
+Then open Actions and start it once by hand. After that it runs every night and puts the new pictures on a branch called `yearform`. That branch only ever has one commit, so nothing piles up.
+
+In your README you show them like this, with your name instead of `YOU`:
 
 ```html
 <picture>
@@ -63,37 +47,54 @@ Start it once by hand under Actions. After that it runs every night. Then put th
 </picture>
 ```
 
-The branch only ever has one commit, so your history stays clean.
+## Other shapes
 
-## Try it on your computer
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="examples/shapes-dark.svg">
+  <img src="examples/shapes-light.svg" alt="The same year as an infinity sign, a spiral, a river and a skyline" width="100%">
+</picture>
 
-```bash
-npx github:henriwtf/yearform torvalds --colors "#f3e3c3,#e08a5b,#6b2fa0"
+In `skyline` every row is a weekday, like in the calendar on GitHub.
+
+## Colours
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="examples/colors-dark.svg">
+  <img src="examples/colors-light.svg" alt="The ring in green, blue, pink, gold, grey and in three colours of my own" width="100%">
+</picture>
+
+The red one at the top is called `ember`. For your own colours, write two to eight of them from quiet to busy.
+
+## Everything you can set
+
+```yaml
+with:
+  shape: ring             # infinity, spiral, river, skyline
+  colors: ember           # github, ocean, sakura, gold, mono or "#e9e2d5,#ee2f0d"
+  text: "#c9b79c"         # without it, the text fits dark and light mode
+  background: "#16130f"   # without it, there is no background
+  labels: false           # no months and no record day
+  stats: false            # no numbers below
 ```
 
-This writes `yearform-dark.svg` and `yearform-light.svg`. It needs Node 20.17 or newer and has no dependencies.
+It also runs on your computer, without installing anything but Node. This writes the two pictures into the folder you're in:
 
-| Command | Action | |
-|---|---|---|
-| `--shape infinity` | `shape` | one of the shapes above |
-| `--colors ocean` | `colors` | a name, or colours like `#e9e2d5,#ee2f0d` |
-| `--text "#c9b79c"` | `text` | colour of the text |
-| `--background "#16130f"` | `background` | colour of the background |
-| `--no-labels` | `labels: false` | without months and record day |
-| `--no-stats` | `stats: false` | only the shape |
-| `--no-animation` | | don't grow the days one by one |
-| `--out folder` | `out` | where the files go |
+```bash
+npx github:henriwtf/yearform torvalds --shape spiral --colors ocean
+```
 
-## Where the numbers come from
+Here you switch things off with `--no-labels`, `--no-stats` and `--no-animation`.
 
-Without a token it reads the calendar on your public profile. With one (the action has it anyway) it also shows commits, pull requests, reviews, issues, stars and the languages of the repositories you committed to. Languages only appear from 50 commits on, because below that they don't say much.
+## What it counts
 
-Private work only counts if you show private contributions on your profile. You see how many there were, never where.
+It counts what GitHub counts. If you show private contributions on your profile, they're in there too, but only how many, never where. Languages show up once you have 50 public commits in the year. Below that they say more about luck than about you.
+
+On your computer it only reads the public calendar. Set `GITHUB_TOKEN` if you also want pull requests, stars and languages. The action has a token anyway.
 
 ## How it works
 
-A shape is a line on the ground, one row in [`src/shapes.js`](src/shapes.js). The days are cut along that line with a gap between them, so they can't run into each other, not even in tight curves. Two pieces that cover each other in the picture are compared one by one to find out which stands in front. Sunlight is traced from every piece to the sun, so tall days throw a shadow on the ones behind them.
+The days are cut along a line, with a small gap between them, so they never run into each other, not even in a tight curve. The computer then checks for every pair which one stands in front, and for every bar whether another one keeps the sun off it.
 
-The labels look for free space, because every year looks different. A month always ends up closest to its own days. The tests check the gaps, the order and the labels for every shape.
+The hard part was the text, because every year has its gaps somewhere else. Each month looks for a free spot that is closer to its own days than to any other month. The tests try that with quiet years, full years and one with a single day in it.
 
-If you have an idea for another shape, send it.
+There are no dependencies. A new shape is about one line in [`src/shapes.js`](src/shapes.js), so if you have a good one, send it to me.

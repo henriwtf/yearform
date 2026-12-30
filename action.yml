@@ -1,5 +1,5 @@
 name: yearform
-description: Your year on GitHub as a sculpture. One piece per day.
+description: Your last year on GitHub as a ring, one bar per day.
 branding: { icon: circle, color: orange }
 inputs:
   user: { description: GitHub user name, default: "${{ github.repository_owner }}" }
