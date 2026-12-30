@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yearform</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23fb7434' stroke-width='7' stroke-dasharray='2.6 .86'/></svg>">
+<meta name="description" content="Your year on GitHub as a sculpture. Pick a shape and your colours.">
+<style>
+  :root { color-scheme: light dark; --text: light-dark(#1f2328, #f0f6fc); --muted: light-dark(#59636e, #9198a1); --line: light-dark(#d1d9e0, #3d444d); --page: light-dark(#fff, #0d1117); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main, header { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 20px; }
+  h1 { font-size: 20px; margin: 0; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  p { margin: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  form { display: flex; gap: 8px; margin-left: auto; }
+  input[type="text"], button, .pick span { font: inherit; color: inherit; height: 36px; border: 1px solid var(--line); border-radius: 6px; background: none; padding: 0 12px; }
+  input[type="text"] { width: 190px; }
+  button { cursor: pointer; }
+  button:hover, .pick span:hover { border-color: var(--muted); }
+  :focus-visible, .pick input:focus-visible + span { outline: 2px solid light-dark(#0969da, #4493f8); outline-offset: 2px; }
+  #note { width: 100%; color: var(--muted); font-size: 14px; }
+  #note:empty { display: none; }
+  #picture { display: block; width: 100%; height: auto; }
+  #stage { padding: 12px; border-block: 1px solid var(--line); }
+  #stage.dark { background: #0d1117; } #stage.light { background: #fff; }
+  #stage > div { max-width: 1176px; margin: 0 auto; }
+  .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; padding-block: 32px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 12px; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick label { position: relative; cursor: pointer; }
+  .pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pick span { display: flex; align-items: center; gap: 10px; }
+  .pick input:checked + span { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .pick i { display: flex; } .pick i b { width: 11px; height: 18px; }
+  .own, .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+  .own small { color: var(--muted); font-size: 14px; }
+  input[type="color"] { width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; overflow: hidden; }
+  input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; } input[type="color"]::-webkit-color-swatch { border: 0; }
+  .own { gap: 6px; } .own input[type="color"], .own button { width: 28px; padding: 0; }
+  .row { margin: 0; min-height: 36px; } .row label { display: flex; align-items: center; gap: 8px; } .row input[type="color"] { margin-left: auto; } .row [hidden] { display: none; }
+  input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: light-dark(#1f2328, #f0f6fc); }
+  section { border-top: 1px solid var(--line); padding-block: 32px; }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 12px; }
+  code { font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  p code { font-size: 14px; }
+  pre { margin: 0; padding: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+  .small { color: var(--muted); font-size: 14px; margin-top: 24px; }
+  @media (max-width: 900px) { .controls, ol { grid-template-columns: minmax(0, 1fr); } form { margin-left: 0; width: 100%; } input[type="text"] { flex: 1; width: auto; min-width: 0; } header, main { padding-inline: 16px; } #stage { padding: 4px; } }
+</style>
+
+<header>
+  <h1>yearform</h1>
+  <p>Your year on GitHub as a sculpture. Every piece is one day.</p>
+  <form id="who">
+    <input type="text" name="user" aria-label="GitHub user name" placeholder="GitHub user name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39">
+    <button>Show</button>
+  </form>
+  <p id="note" role="status"></p>
+</header>
+
+<div id="stage"><div><img id="picture" width="1200" height="729" alt=""></div></div>
+
+<main>
+  <div class="controls" id="controls">
+    <div>
+      <fieldset><legend>Shape</legend><div class="pick" id="shapes"></div></fieldset>
+    </div>
+    <div>
+      <fieldset><legend>Colours</legend><div class="pick" id="palettes"></div>
+        <div class="own" id="own"></div></fieldset>
+    </div>
+    <fieldset><legend>Picture</legend>
+      <div class="row"><label><input type="checkbox" id="labels" checked> Months and record day</label></div>
+      <div class="row"><label><input type="checkbox" id="stats" checked> Numbers</label></div>
+      <div class="row"><label><input type="checkbox" id="background"> Own background</label><input type="color" id="background-color" value="#16130f" aria-label="Background colour" hidden></div>
+      <div class="row"><label><input type="checkbox" id="text"> Own text colour</label><input type="color" id="text-color" value="#c9b79c" aria-label="Text colour" hidden></div>
+      <div class="row"><label><input type="checkbox" id="light"> Show it on a light page</label></div>
+    </fieldset>
+  </div>
+
+  <section>
+    <ol>
+      <li>
+        <div class="head"><p>In the repository that is called like you, add <code>.github/workflows/yearform.yml</code> and start it once under Actions.</p><button data-copy="workflow">Copy</button></div>
+        <pre tabindex="0"><code id="workflow"></code></pre>
+      </li>
+      <li>
+        <div class="head"><p>Put this where the picture should go in your <code>README.md</code>.</p><button data-copy="readme">Copy</button></div>
+        <pre tabindex="0"><code id="readme"></code></pre>
+        <p class="small">Or <a href="#" id="save">save this picture</a> as an SVG. It then stays the way it is.</p>
+      </li>
+    </ol>
+    <p class="small">On this page the days come from <a href="https://github.com/grubersjoe/github-contributions-api">github-contributions-api</a>, so your user name goes there when you press Show. The action asks GitHub directly and also gets pull requests, reviews, stars and languages. <a href="https://github.com/henriwtf/yearform">Source on GitHub</a></p>
+  </section>
+</main>
+
+<script type="module">
+  import { mix, palettes, ramp, toHex, toLab } from "./src/colors.js";
+  import { render } from "./src/render.js";
+  import { shapes } from "./src/shapes.js";
+
+  const $ = (id) => document.getElementById(id), light = matchMedia("(prefers-color-scheme: light)").matches;
+  const state = { shape: "ring", colors: "ember", theme: light ? "light" : "dark" };
+  let year = await (await fetch("examples/year.json")).json(), user, svg, url, queued;
+  $("light").checked = light;
+
+  // The picture
+  function draw(animation = false) {
+    const { theme, shape, colors } = state, own = (id) => ($(id).checked ? $(id + "-color").value : undefined);
+    svg = render(year, { theme, shape, colors, animation, labels: $("labels").checked, stats: $("stats").checked, background: own("background"), text: own("text") });
+    const old = url;
+    $("picture").src = url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    [, , $("picture").width, $("picture").height] = svg.match(/viewBox="([^"]+)/)[1].split(" ");
+    $("picture").alt = svg.match(/<title>([^<]*)/)[1];
+    $("stage").className = theme;
+    setTimeout(() => URL.revokeObjectURL(old), 2000);
+    snippets(own);
+  }
+  const soon = () => (queued ??= requestAnimationFrame(() => { queued = undefined; draw(); }));
+
+  // The controls
+  const radio = (name, value, content) => { const l = document.createElement("label"), i = Object.assign(document.createElement("input"), { type: "radio", name, value, checked: state[name] === value }), s = document.createElement("span"); s.append(...content); l.append(i, s); return l; };
+  $("shapes").append(...Object.keys(shapes).map((s) => radio("shape", s, [s])));
+  function swatches() {
+    $("palettes").replaceChildren(...Object.keys(palettes).map((p) => { const bar = document.createElement("i"); bar.append(...ramp(p, state.theme).map((c) => { const b = document.createElement("b"); b.style.background = c; return b; })); return radio("colors", p, [bar, p]); }));
+    const list = ramp(state.colors, state.theme), word = (t) => Object.assign(document.createElement("small"), { textContent: t });
+    const button = (t, name, off, click) => { const b = Object.assign(document.createElement("button"), { type: "button", textContent: t, title: name, disabled: off, onclick: click }); b.setAttribute("aria-label", name); return b; };
+    const set = (colors) => { state.colors = colors; swatches(); draw(); };
+    $("own").replaceChildren(word("quiet"), ...list.map((c, i) => {
+      const input = Object.assign(document.createElement("input"), { type: "color", value: c });
+      input.setAttribute("aria-label", `Colour ${i + 1} of ${list.length}`);
+      input.oninput = () => { list[i] = input.value; state.colors = [...list]; document.querySelectorAll('[name="colors"]').forEach((r) => (r.checked = false)); soon(); };
+      return input;
+    }), word("busy"), button("−", "One colour less", list.length < 3, () => set(list.toSpliced(-2, 1))), button("+", "One colour more", list.length > 5, () => set(list.toSpliced(-1, 0, toHex(mix(list.slice(-2).map(toLab), 0.5))))));
+  }
+  $("controls").addEventListener("change", ({ target }) => {
+    if (target.type === "color") return;
+    if (target.name === "shape") { state.shape = target.value; return draw(true); }
+    if (target.name === "colors") state.colors = target.value;
+    if (target.id === "light") state.theme = target.checked ? "light" : "dark";
+    for (const id of ["background", "text"]) $(id + "-color").hidden = !$(id).checked;
+    if (target.name === "colors" || target.id === "light") { const focus = target.value; swatches(); if (target.name === "colors") document.querySelector(`[name="colors"][value="${focus}"]`).focus(); }
+    draw();
+  });
+  for (const id of ["background-color", "text-color"]) $(id).addEventListener("input", soon);
+
+  // Another person
+  $("who").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = e.target.user.value.trim().replace(/^@/, "");
+    if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(name)) return void ($("note").textContent = name ? `"${name}" is not a GitHub user name.` : "Type a GitHub user name first.");
+    $("note").textContent = `Loading ${name} …`;
+    try {
+      const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${name}?y=last`);
+      if (!res.ok) throw new Error(res.status === 404 ? `There is no user called ${name}.` : res.status === 429 ? "Too many requests, try again in a few seconds." : `The service that reads the calendar answered ${res.status}.`);
+      const days = (await res.json()).contributions.map((d) => ({ date: d.date, n: d.count }));
+      if (days.length < 300) throw new Error(`There is no full year for ${name} yet.`);
+      year = { login: (user = name), days };
+      $("note").textContent = "";
+      draw(true);
+    } catch (error) {
+      $("note").textContent = error instanceof TypeError ? "The service that reads the calendar can't be reached right now." : error.message;
+    }
+  });
+
+  // The two files
+  function snippets(own) {
+    const colors = Array.isArray(state.colors) ? state.colors.join(",") : state.colors, repo = `${user ?? "YOU"}/${user ?? "YOU"}`;
+    const options = { shape: state.shape, colors: colors[0] === "#" ? `"${colors}"` : colors, background: own("background") && `"${own("background")}"`, text: own("text") && `"${own("text")}"`, labels: $("labels").checked ? undefined : false, stats: $("stats").checked ? undefined : false };
+    $("workflow").textContent = `name: yearform
+on:
+  schedule: [{ cron: "17 4 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: henriwtf/yearform@v1
+        with:
+${Object.entries(options).filter(([, v]) => v !== undefined).map(([k, v]) => `          ${k}: ${v}`).join("\n")}
+      - name: Push the pictures to the branch "yearform"
+        run: |
+          cd dist && git init -q -b yearform && git add .
+          git -c user.name=yearform -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update"
+          git push -qf "https://x-access-token:\${{ github.token }}@github.com/\${{ github.repository }}" yearform`;
+    const raw = `https://raw.githubusercontent.com/${repo}/yearform/yearform`;
+    $("readme").textContent = `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="${raw}-dark.svg">
+  <img src="${raw}-light.svg" alt="My year on GitHub" width="100%">
+</picture>`;
+  }
+  document.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = async () => {
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent + "\n"); b.textContent = "Copied"; } catch { getSelection().selectAllChildren($(b.dataset.copy)); b.textContent = "Selected"; }
+    setTimeout(() => (b.textContent = "Copy"), 1500);
+  }));
+  $("save").onclick = (e) => { e.preventDefault(); Object.assign(document.createElement("a"), { href: url, download: `yearform-${state.shape}.svg` }).click(); };
+
+  swatches();
+  draw(true);
+</script>
+</html>

@@ -1,0 +1,16 @@
+name: yearform
+description: Your year on GitHub as a sculpture. One piece per day.
+branding: { icon: circle, color: orange }
+inputs:
+  user: { description: GitHub user name, default: "${{ github.repository_owner }}" }
+  token: { description: Token used to read the contributions, default: "${{ github.token }}" }
+  shape: { description: "ring, infinity, spiral, river or skyline", default: ring }
+  colors: { description: "ember, github, ocean, sakura, gold, mono or your own from quiet to busy, for example #e9e2d5,#ee2f0d", default: ember }
+  text: { description: Colour of the text }
+  background: { description: "Colour of the background, transparent if empty" }
+  labels: { description: Months and record day, default: "true" }
+  stats: { description: Numbers below the shape, default: "true" }
+  out: { description: Folder for the two SVG files, default: dist }
+runs:
+  using: node24
+  main: action.js

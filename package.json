@@ -1,0 +1,14 @@
+{
+  "name": "yearform",
+  "version": "1.0.0",
+  "description": "Your year on GitHub as a sculpture. One piece per day.",
+  "type": "module",
+  "bin": { "yearform": "cli.js" },
+  "exports": { ".": "./src/render.js", "./data": "./src/data.js" },
+  "files": ["cli.js", "src"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20.17" },
+  "repository": { "type": "git", "url": "git+https://github.com/henriwtf/yearform.git" },
+  "keywords": ["github", "profile", "readme", "contributions", "svg", "github-action"],
+  "license": "MIT"
+}
