@@ -119,4 +119,7 @@ test("rejects bad input", async () => {
   assert.throws(() => render(y, { theme: "pink" }), /unknown theme/);
   assert.throws(() => render(y, { shape: "toString" }), /unknown shape/);
   assert.throws(() => render(y, { background: "url(x)" }), /background/);
+  for (const day of [{ date: "</title><script>", n: 1 }, { date: "2026-01-01\n<script>", n: 1 }, { date: "2026-01-01", n: "<script>" }, { date: "2026-01-01", n: -1 }, { date: "2026-01-01", n: NaN }]) assert.throws(() => render({ login: "x", days: [...years.one, day] }), /a day needs/);
+  assert.throws(() => render({ login: "x", days: [] }), /a day needs/);
+  assert.doesNotMatch(render({ login: "</title><script>", days: years.one }), /<script/);
 });

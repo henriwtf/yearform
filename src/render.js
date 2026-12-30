@@ -44,6 +44,8 @@ function layout(art, limit) {
 export function render(year, { theme = "dark", shape = "ring", colors, text, background, labels = true, stats = true, animation = true } = {}) {
   if (!Object.hasOwn(themes, theme)) throw new Error(`unknown theme "${theme}"`);
   if (!Object.hasOwn(shapes, shape)) throw new Error(`unknown shape "${shape}", there is ${Object.keys(shapes).join(", ")}`);
+  // The days may come from anywhere and end up in the SVG, so nothing but dates and numbers gets through.
+  if (!year.days?.length || !year.days.every((d) => /^\d{4}-\d\d-\d\d$/.test(d.date) && Number.isSafeInteger(d.n) && d.n >= 0)) throw new Error("a day needs a date like 2026-12-31 and a number");
   const back = background && hexColor(background, "background");
   if (back) theme = toLab(back)[0] > 0.6 ? "light" : "dark"; // so that the text can be read on it
   const tone = { ...themes[theme], ...(text && { text: hexColor(text, "text"), muted: hexColor(text, "text") + "a6" }) }, stops = ramp(colors, theme).map(toLab);

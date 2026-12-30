@@ -164,7 +164,7 @@
       $("note").textContent = "";
       draw(true);
     } catch (error) {
-      $("note").textContent = error instanceof TypeError ? "The service that reads the calendar can't be reached right now." : error.message;
+      $("note").textContent = error instanceof TypeError || error instanceof SyntaxError ? "The service that reads the calendar can't be reached right now." : error.message;
     }
   });
 
