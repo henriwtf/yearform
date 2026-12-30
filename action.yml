@@ -1,4 +1,4 @@
-name: yearform
+name: yearform contribution ring
 description: Your last year on GitHub as a ring, one bar per day.
 branding: { icon: circle, color: orange }
 inputs:
