@@ -88,13 +88,18 @@ export function render(year, { theme = "dark", shape = "ring", colors, text, bac
 
   let y = floor;
   if (stats) {
-    const columns = [], count = (n, one, many) => n ? [[n === 1 ? one : many, num(n)]] : [];
-    columns.push(["The year", [
+    // Seven rows, like the weekdays. What GitHub knows about the account comes first, the rest is filled up from the days.
+    const columns = [], count = (n, one, many) => n ? [[n === 1 ? one : many, num(n)]] : [], hidden = Math.min(year.private ?? 0, s.total);
+    const facts = [
       ...(inside ? [] : [["Contributions", num(s.total)]]),
       ["Active days", `${num(s.active)} of ${days.length}`], ["Longest streak", `${num(s.streak)} ${s.streak === 1 ? "day" : "days"}`],
-      ...(s.total ? [["Busiest month", LONG[+s.month.slice(5) - 1]]] : []), ...count(year.private, "In private", "In private"),
-      ...count(year.commits, "Public commit", "Public commits"), ...count(year.pulls, "Pull request", "Pull requests"), ...count(year.stars, "Star", "Stars"), ...count(year.reviews, "Review", "Reviews"), ...count(year.issues, "Issue", "Issues"),
-    ].slice(0, 7)]);
+      ...(s.total ? [["Busiest month", LONG[+s.month.slice(5) - 1]]] : []),
+    ], known = [
+      ...count(year.stars >= 10 && year.stars, "", "Stars"),
+      ...(hidden ? [["In private", num(hidden)], ...count(s.total - hidden, "In public", "In public")]
+        : [...count(year.commits, "Public commit", "Public commits"), ...count(year.pulls, "Pull request", "Pull requests"), ...count(year.reviews, "Review", "Reviews"), ...count(year.issues, "Issue", "Issues")]),
+    ].slice(0, 7 - facts.length), filled = s.total ? [["Best week", num(s.top)], ["Per active day", num(Math.round(s.total / s.active))]] : [];
+    columns.push(["The year", [...facts, ...filled.slice(0, 7 - facts.length - known.length), ...known]]);
     columns.push(["Weekdays", s.week.map((n, i) => [WEEK[i], num(n), n / Math.max(1, ...s.week)])]);
     const langs = year.languages ?? [], sum = langs.reduce((a, l) => a + l.n, 0);
     if (sum >= 50 && langs.length > 1) columns.push(["Languages", langs.slice(0, 7).map((l) => [l.name, `${Math.max(1, Math.round((100 * l.n) / sum))}%`, l.n / langs[0].n])]);

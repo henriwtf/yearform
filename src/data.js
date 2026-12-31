@@ -54,18 +54,20 @@ export function fromPage(html) {
 }
 
 export function summary(days) {
-  let run = 0, streak = 0;
+  let run = 0, streak = 0, sum = 0, top = 0;
   const week = Array(7).fill(0), months = new Map();
   for (const { date, n } of days) {
     streak = Math.max(streak, (run = n ? run + 1 : 0));
-    week[(new Date(date).getUTCDay() + 6) % 7] += n;
+    const weekday = new Date(date).getUTCDay();
+    week[(weekday + 6) % 7] += n;
+    top = Math.max(top, (sum = weekday ? sum + n : n)); // the best week, from Sunday to Saturday like in the calendar on GitHub
     months.set(date.slice(0, 7), (months.get(date.slice(0, 7)) ?? 0) + n);
   }
   const best = days.reduce((a, b, i) => (b.n > days[a].n ? i : a), 0);
   return {
     total: days.reduce((s, d) => s + d.n, 0),
     active: days.filter((d) => d.n).length,
-    streak, week, best,
+    streak, week, best, top,
     month: [...months].reduce((a, b) => (b[1] > a[1] ? b : a))[0],
   };
 }

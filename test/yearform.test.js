@@ -93,8 +93,17 @@ test("reads the public calendar page, also out of order and with thousands", () 
 
 test("sums up a year", () => {
   const s = summary([["2026-01-30", 1], ["2026-01-31", 2], ["2026-02-01", 0], ["2026-02-02", 9], ["2026-02-03", 1], ["2026-02-04", 1]].map(([date, n]) => ({ date, n })));
-  assert.deepEqual([s.total, s.active, s.streak, s.best, s.month], [14, 5, 3, 3, "2026-02"]);
+  assert.deepEqual([s.total, s.active, s.streak, s.best, s.month, s.top], [14, 5, 3, 3, "2026-02", 11]);
   assert.deepEqual(s.week, [9, 1, 1, 0, 1, 2, 0]); // 2 February 2026 is a Monday
+});
+
+test("the first column has seven rows at most and splits private from public", () => {
+  const days = Array.from({ length: 60 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), n: 2 }));
+  const column = (more) => { const all = [...render({ login: "someone", days, ...more }).matchAll(/>([^<>]+)<\/text>/g)].map((m) => m[1]); return all.slice(all.indexOf("The year") + 1, all.indexOf("Weekdays")).filter((_, i) => i % 2 === 0); };
+  assert.deepEqual(column({ private: 110, commits: 8, pulls: 2, stars: 1 }).slice(-4), ["Best week", "Per active day", "In private", "In public"]);
+  assert.deepEqual(column({ commits: 100, pulls: 15, reviews: 3, issues: 2, stars: 50 }).slice(-4), ["Stars", "Public commits", "Pull requests", "Reviews"]);
+  assert.deepEqual(column({}).slice(-2), ["Best week", "Per active day"]);
+  assert.equal(column({ private: 110, stars: 50 }).length, 7);
 });
 
 test("colours: names, own colours, and what is not allowed", () => {
